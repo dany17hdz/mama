@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f0e6f6;
+            color: #333;
+            display: grid;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        header {
+            background-color: #ffb6c1;
+            width: 100%;
+            padding: 20px 0;
+            text-align: center;
+            color: white;
+        }
+        main {
+            max-width: 600px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .img{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            margin: 60px 0;
+        }
+        .img img{
+            width: 120px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* Animación para el texto */
+        section p {
+            opacity: 0;
+        }
+
+        section p.animated {
+            animation: fadeInText 2s ease-in forwards;
+        }
+
+        /* Animación para las imágenes */
+        .img img {
+            opacity: 0;
+        }
+
+        .img img.animated {
+            animation: fadeInImage 1.5s ease-in forwards;
+        }
+
+        /* Keyframes para la animación del texto */
+        @keyframes fadeInText {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Animación máquina de escribir */
+        @keyframes typewriter {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blink {
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        section p.typing {
+            overflow: hidden;
+            border-right: 3px solid #ff69b4;
+            white-space: pre-wrap;
+            animation: typewriter 3s steps(100, end), blink 0.75s step-end infinite;
+            opacity: 1;
+        }
+
+        /* Keyframes para la animación de las imágenes */
+        @keyframes fadeInImage {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Estilos del botón */
+        .button-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .button-container button {
+            background-color: #ff69b4;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+        }
+
+        .button-container button:hover {
+            background-color: #ff1493;
+            transform: scale(1.05);
+        }
+
+        .button-container button:active {
+            transform: scale(0.98);
+        }
+
+        .button-container button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Inicialmente oculto */
+        section p, .img img {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header><h1>FELIZ CUMPLEAÑOS MAMA </h1></header>
+    <main>
+        <div class="button-container">
+            <button id="revealBtn">click</button>
+        </div>
+        <section>
+            <p>"Mamá, hoy quiero ser honesto contigo. Sé que no he sido el mejor hijo y que cometo errores; soy humano y a veces me cuesta manejar mis emociones, lo que me lleva a actuar de forma inadecuada. Sé que mis procesos son distintos a los tuyos y quizá sea difícil entenderlos, pero agradezco profundamente que, a pesar de todo, siempre estés ahí para guiarme y apoyarme.
+
+            No puedo prometerte que seré una persona perfecta, porque nadie lo es, pero sí te prometo que me esforzaré cada día por ser mejor, tanto por mi bienestar como por el de quienes me rodean. Aunque no siempre te lo diga, te quiero muchísimo.
+
+            Quiero que sepas que esos pequeños detalles que intento cuidar son para apoyar en cositas que pueden canviar tu animo al ver la diferencia  y que puedas trabajar con más actitud y alegria.Quiero que sepas que  Mi mayor meta es salir adelante para apoyarlos, ser alguien en la vida y aliviar las cargas económicas que enfrentamos hoy.
+
+            Gracias por tu confianza, por tus regaños que me forman y por tu apoyo incondicional. Le pido a Dios que me permita darte todo lo que te faltó en tu infancia. ¡Felicidades, mamá! Te amo."
+            Dios te bendiga siempre.
+            </p>
+        </section>
+        <section class="img">
+            <img src="una.jpeg" alt="">
+            <img src="dos.jpeg" alt="">
+            <img src="tres.jpeg" alt="">
+            <img src="cuatro.jpeg" alt="">
+            <img src="cinco.jpeg" alt="">
+        </section>
+
+    </main>
+    
+    <!-- Audio para la música -->
+    <audio id="backgroundMusic" style="display: none;" loop>
+        <source src="mañanitas.mpeg"  type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+    
+    <script>
+        document.getElementById('revealBtn').addEventListener('click', function() {
+            // Obtener el párrafo
+            const paragraph = document.querySelector('section p');
+            // Obtener todas las imágenes
+            const images = document.querySelectorAll('.img img');
+            // Obtener el audio
+            const audio = document.getElementById('backgroundMusic');
+            
+            // Reproducir la música
+            audio.play().catch(error => {
+                console.log('La música no pudo reproducirse:', error);
+            });
+            
+            // Deshabilitar el botón
+            this.disabled = true;
+            this.textContent = '¡Feliz cumpleaños! 🎉';
+            
+            // Guardar el texto original
+            const originalText = paragraph.textContent;
+            
+            // Limpiar el párrafo
+            paragraph.textContent = '';
+            
+            // Agregar clase de escritura
+            paragraph.classList.add('typing');
+            
+            // Escribir letra por letra
+            let index = 0;
+            const typeSpeed = 30; // Velocidad en ms por letra
+            
+            function typeWriter() {
+                if (index < originalText.length) {
+                    paragraph.textContent += originalText.charAt(index);
+                    index++;
+                    setTimeout(typeWriter, typeSpeed);
+                } else {
+                    // Cuando termine de escribir, mostrar las imágenes
+                    paragraph.style.borderRight = 'none';
+                    showImages();
+                }
+            }
+            
+            function showImages() {
+                images.forEach((img, index) => {
+                    setTimeout(() => {
+                        img.classList.add('animated');
+                    }, index * 200);
+                });
+            }
+            
+            // Iniciar animación de escritura
+            typeWriter();
+        });
+    </script>
+</body>
+</html>
